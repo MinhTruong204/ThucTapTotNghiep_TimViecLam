@@ -1,0 +1,76 @@
+CREATE DATABASE IF NOT EXISTS tim_giup_viec;
+USE tim_giup_viec;
+
+
+CREATE TABLE NGUOI_DUNG (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ho_ten VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    mat_khau VARCHAR(255) NOT NULL,
+    so_dien_thoai VARCHAR(20),
+    dia_chi TEXT,
+    vai_tro ENUM('customer', 'helper', 'admin') DEFAULT 'customer',
+    trang_thai_tai_khoan ENUM('hoat_dong', 'bi_khoa') DEFAULT 'hoat_dong',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE NGUOI_GIUP_VIEC (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoi_dung_id INT NOT NULL,
+    ky_nang TEXT,
+    trang_thai ENUM('san_sang', 'dang_ban') DEFAULT 'san_sang',
+    diem_trung_binh DECIMAL(3, 2) DEFAULT 0.0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (nguoi_dung_id) REFERENCES NGUOI_DUNG(id) ON DELETE CASCADE
+);
+
+CREATE TABLE DICH_VU (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ten_dich_vu VARCHAR(255) NOT NULL,
+    mo_ta TEXT,
+    gia_tham_khao DECIMAL(10, 2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE CONG_VIEC (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    khach_hang_id INT NOT NULL,
+    nguoi_giup_viec_id INT NULL,
+    dich_vu_id INT NOT NULL,
+    thoi_gian_bat_dau DATETIME NOT NULL,
+    dia_chi_lam_viec TEXT NOT NULL,
+    trang_thai ENUM('CHO_XAC_NHAN', 'DA_NHAN', 'DANG_LAM', 'HOAN_THANH') DEFAULT 'CHO_XAC_NHAN',
+    tong_tien DECIMAL(10, 2),
+    ghi_chu TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (khach_hang_id) REFERENCES NGUOI_DUNG(id) ON DELETE CASCADE,
+    FOREIGN KEY (nguoi_giup_viec_id) REFERENCES NGUOI_GIUP_VIEC(id) ON DELETE SET NULL,
+    FOREIGN KEY (dich_vu_id) REFERENCES DICH_VU(id) ON DELETE RESTRICT
+);
+
+CREATE TABLE HOA_DON (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cong_viec_id INT NOT NULL,
+    so_tien DECIMAL(10, 2) NOT NULL,
+    trang_thai_thanh_toan ENUM('CHUA_THANH_TOAN', 'DA_THANH_TOAN', 'DA_HOAN_TIEN') DEFAULT 'CHUA_THANH_TOAN',
+    phuong_thuc_thanh_toan VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (cong_viec_id) REFERENCES CONG_VIEC(id) ON DELETE CASCADE
+);
+
+CREATE TABLE DANH_GIA (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cong_viec_id INT NOT NULL,
+    khach_hang_id INT NOT NULL,
+    nguoi_giup_viec_id INT NOT NULL,
+    so_sao INT CHECK (so_sao >= 1 AND so_sao <= 5),
+    nhan_xet TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (cong_viec_id) REFERENCES CONG_VIEC(id) ON DELETE CASCADE,
+    FOREIGN KEY (khach_hang_id) REFERENCES NGUOI_DUNG(id) ON DELETE CASCADE,
+    FOREIGN KEY (nguoi_giup_viec_id) REFERENCES NGUOI_GIUP_VIEC(id) ON DELETE CASCADE
+);
