@@ -20,7 +20,7 @@ const getInvoicesByUser = async (userId, userRole) => {
         params.push(helperRows[0].id);
     }
 
-    query += ` ORDER BY h.ngay_tao DESC`;
+    query += ` ORDER BY h.created_at DESC`;
     const { rows } = await db.query(query, params);
     return rows;
 };

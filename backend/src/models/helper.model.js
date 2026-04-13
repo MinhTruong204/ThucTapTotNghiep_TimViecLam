@@ -110,7 +110,7 @@ const getAllHelpersForAdmin = async ({ trang_thai_tai_khoan }) => {
             nd.so_dien_thoai,
             nd.dia_chi,
             nd.trang_thai_tai_khoan,
-            nd.ngay_tao,
+            nd.created_at AS ngay_tao,
             gv.ky_nang,
             gv.trang_thai,
             gv.diem_trung_binh
@@ -126,7 +126,7 @@ const getAllHelpersForAdmin = async ({ trang_thai_tai_khoan }) => {
         values.push(trang_thai_tai_khoan);
     }
 
-    query += ` ORDER BY nd.ngay_tao DESC`;
+    query += ` ORDER BY nd.created_at DESC`;
     const { rows } = await db.query(query, values);
     return rows;
 };
@@ -142,7 +142,7 @@ const getHelperDetail = async (nguoi_giup_viec_id) => {
             nd.so_dien_thoai,
             nd.dia_chi,
             nd.trang_thai_tai_khoan,
-            nd.ngay_tao,
+            nd.created_at AS ngay_tao,
             gv.ky_nang,
             gv.trang_thai,
             gv.diem_trung_binh

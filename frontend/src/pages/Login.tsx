@@ -127,26 +127,6 @@ export default function Login() {
               </button>
             </form>
 
-            <div className="mt-8 relative">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-outline-variant"></div>
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-surface text-on-surface-variant font-body">Hoặc đăng nhập bằng</span>
-              </div>
-            </div>
-
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              <button className="flex items-center justify-center gap-2 py-3 px-4 border border-outline-variant rounded-xl hover:bg-surface-container-lowest transition-colors">
-                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5" referrerPolicy="no-referrer" />
-                <span className="font-label font-medium text-on-surface">Google</span>
-              </button>
-              <button className="flex items-center justify-center gap-2 py-3 px-4 border border-outline-variant rounded-xl hover:bg-surface-container-lowest transition-colors">
-                <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook" className="w-5 h-5" referrerPolicy="no-referrer" />
-                <span className="font-label font-medium text-on-surface">Facebook</span>
-              </button>
-            </div>
-
             <p className="mt-10 text-center font-body text-on-surface-variant">
               Chưa có tài khoản? <Link to="/register" className="text-primary font-medium hover:underline">Đăng ký ngay</Link>
             </p>

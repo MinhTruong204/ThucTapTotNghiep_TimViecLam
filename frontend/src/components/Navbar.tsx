@@ -33,12 +33,19 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link to="/search" className={`font-label font-medium hover:opacity-80 transition-opacity ${textClass}`}>
-              Tìm người giúp việc
-            </Link>
-            <Link to="/register-helper/step-1" className={`font-label font-medium hover:opacity-80 transition-opacity ${textClass}`}>
-              Trở thành người giúp việc
-            </Link>
+            {(!user || user?.vai_tro === 'customer') && (
+              <>
+                <Link to="/search" className={`font-label font-medium hover:opacity-80 transition-opacity ${textClass}`}>
+                  Tìm người giúp việc
+                </Link>
+                <Link to="/booking/create" className={`font-label font-medium hover:opacity-80 transition-opacity ${textClass}`}>
+                  Tạo công việc
+                </Link>
+                <Link to="/register-helper/step-1" className={`font-label font-medium hover:opacity-80 transition-opacity ${textClass}`}>
+                  Trở thành người giúp việc
+                </Link>
+              </>
+            )}
             
             <div className="flex items-center space-x-4">
               <button className={`flex items-center space-x-1 font-label font-medium ${textClass}`}>
@@ -89,12 +96,19 @@ export default function Navbar({ transparent = false }: NavbarProps) {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-surface-container-lowest border-b border-outline-variant absolute w-full">
           <div className="px-4 pt-2 pb-6 space-y-4">
-            <Link to="/search" className="block font-label font-medium text-on-surface py-2">
-              Tìm người giúp việc
-            </Link>
-            <Link to="/register-helper/step-1" className="block font-label font-medium text-on-surface py-2">
-              Trở thành người giúp việc
-            </Link>
+            {(!user || user?.vai_tro === 'customer') && (
+              <>
+                <Link to="/search" className="block font-label font-medium text-on-surface py-2">
+                  Tìm người giúp việc
+                </Link>
+                <Link to="/booking/create" className="block font-label font-medium text-on-surface py-2">
+                  Tạo công việc
+                </Link>
+                <Link to="/register-helper/step-1" className="block font-label font-medium text-on-surface py-2">
+                  Trở thành người giúp việc
+                </Link>
+              </>
+            )}
             <div className="border-t border-outline-variant pt-4 flex flex-col space-y-4">
               {user ? (
                 <>

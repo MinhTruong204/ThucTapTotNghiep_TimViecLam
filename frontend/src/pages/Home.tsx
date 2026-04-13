@@ -145,6 +145,10 @@ export default function Home() {
               <Link to={buildSearchLink()} className="bg-primary text-on-primary px-8 py-4 rounded-xl font-label font-bold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
                 Tìm kiếm
               </Link>
+              <Link to="/booking/create" className="border-2 border-primary text-primary px-8 py-4 rounded-xl font-label font-bold hover:bg-primary/10 transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+                <Briefcase className="w-5 h-5" />
+                Tạo công việc
+              </Link>
             </div>
 
             <div className="mt-8 flex items-center gap-6 text-white font-body text-sm">

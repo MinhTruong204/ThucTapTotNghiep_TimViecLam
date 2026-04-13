@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { User, Mail, Lock, ShieldCheck, Briefcase } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { api, ApiError } from '../lib/api';
+import { saveSession } from '../lib/auth';
 
 export default function Register() {
   const [role, setRole] = useState<'customer' | 'helper'>('customer');
@@ -21,20 +22,37 @@ export default function Register() {
     setLoading(true);
 
     try {
-      const result = await api.register({
+      // Step 1: Đăng ký
+      const registerResult = await api.register({
         ho_ten: hoTen,
         email,
         mat_khau: matKhau,
         so_dien_thoai: soDienThoai,
         vai_tro: role,
       });
-      setSuccess(result.message || 'Dang ky thanh cong, vui long dang nhap');
-      setHoTen('');
-      setSoDienThoai('');
-      setEmail('');
-      setMatKhau('');
+      setSuccess(registerResult.message || 'Đăng ký thành công! Đang đăng nhập...');
+
+      // Step 2: Tự động đăng nhập sau 1.5s
+      setTimeout(async () => {
+        try {
+          const loginResult = await api.login({ email, mat_khau: matKhau });
+          saveSession(loginResult.token, loginResult.user);
+
+          // Step 3: Redirect dựa trên role
+          if (role === 'helper') {
+            // Helper vừa đăng ký xong, redirect đến step tiếp theo hoặc dashboard
+            window.location.href = '/dashboard';
+          } else {
+            // Customer redirect đến dashboard
+            window.location.href = '/dashboard';
+          }
+        } catch (loginErr) {
+          const message = loginErr instanceof ApiError ? loginErr.message : 'Đăng nhập tự động thất bại, vui lòng đăng nhập thủ công';
+          setError(message);
+        }
+      }, 1500);
     } catch (err) {
-      const message = err instanceof ApiError ? err.message : 'Dang ky that bai';
+      const message = err instanceof ApiError ? err.message : 'Đăng ký thất bại';
       setError(message);
     } finally {
       setLoading(false);
@@ -165,8 +183,8 @@ export default function Register() {
                 </label>
               </div>
 
-              <button type="submit" disabled={loading} className="w-full bg-primary text-on-primary py-4 rounded-xl font-label font-bold text-lg hover:bg-primary/90 transition-colors shadow-md mt-4 disabled:opacity-70">
-                {loading ? 'Dang xu ly...' : 'Đăng ký tài khoản'}
+              <button type="submit" disabled={loading || !!success} className="w-full bg-primary text-on-primary py-4 rounded-xl font-label font-bold text-lg hover:bg-primary/90 transition-colors shadow-md mt-4 disabled:opacity-70">
+                {success ? '✓ Đăng ký thành công! Đang đăng nhập...' : loading ? 'Đang xử lý...' : 'Đăng ký tài khoản'}
               </button>
             </form>
 
